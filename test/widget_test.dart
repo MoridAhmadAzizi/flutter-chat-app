@@ -1,30 +1,37 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
 import 'package:flutter/material.dart';
+import 'package:flutter_chat_app/components/my_drawer.dart';
+import 'package:flutter_chat_app/components/user_tile.dart';
+import 'package:flutter_chat_app/theme/light_mode.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:flutter_chat_app/main.dart';
+import 'package:lucide_flutter/lucide_flutter.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  testWidgets('Lucide icons support drawer and settings navigation', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      MaterialApp(
+        theme: lightMode,
+        home: Scaffold(
+          appBar: AppBar(),
+          drawer: const MyDrawer(),
+          body: const UserTile(text: 'Alex'),
+        ),
+      ),
+    );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+    expect(find.byIcon(LucideIcons.user), findsOneWidget);
+    await tester.tap(find.byIcon(LucideIcons.menu));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(LucideIcons.messageSquare), findsOneWidget);
+    expect(find.byIcon(LucideIcons.house), findsOneWidget);
+    expect(find.byIcon(LucideIcons.logOut), findsOneWidget);
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
-
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+    await tester.tap(find.byIcon(LucideIcons.settings));
+    await tester.pumpAndSettle();
+    expect(find.text('Settings'), findsOneWidget);
+    await tester.tap(find.byIcon(LucideIcons.arrowLeft));
+    await tester.pumpAndSettle();
+    expect(find.byIcon(LucideIcons.menu), findsOneWidget);
   });
 }

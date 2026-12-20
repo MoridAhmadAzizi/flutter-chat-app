@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_chat_app/auth/auth_service.dart';
+import 'package:lucide_flutter/lucide_flutter.dart';
+import 'package:flutter_chat_app/services/auth/auth_service.dart';
 import 'package:flutter_chat_app/pages/settings_page.dart';
 
 class MyDrawer extends StatelessWidget {
@@ -20,6 +21,7 @@ class MyDrawer extends StatelessWidget {
         hoverColor: Colors.transparent,
       ),
       child: Drawer(
+        
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(0)),
         backgroundColor: Theme.of(context).colorScheme.surface,
         child: Column(
@@ -31,12 +33,17 @@ class MyDrawer extends StatelessWidget {
                   data: DividerTheme.of(context).copyWith(
                     color: Theme.of(context).colorScheme.tertiary,
                     thickness: 1.2,
+                    
                   ),
+
                   child: DrawerHeader(
+                    decoration: BoxDecoration(
+                      color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.4)
+                    ),
                     child: Center(
                       child: Icon(
-                        Icons.message,
-                        color: Theme.of(context).colorScheme.primary,
+                        LucideIcons.messageSquare,
+                        color: Theme.of(context).colorScheme.tertiary,
                         size: 60,
                       ),
                     ),
@@ -53,7 +60,7 @@ class MyDrawer extends StatelessWidget {
                         fontSize: 17,
                       ),
                     ),
-                    leading: Icon(Icons.home_outlined, size: 26),
+                    leading: const Icon(LucideIcons.house, size: 26),
                     onTap: () {
                       Navigator.pop(context);
                     },
@@ -72,7 +79,7 @@ class MyDrawer extends StatelessWidget {
                         fontSize: 17,
                       ),
                     ),
-                    leading: Icon(Icons.settings_outlined, size: 26),
+                    leading: const Icon(LucideIcons.settings, size: 26),
                     onTap: () {
                       Navigator.pop(context);
                       Navigator.push(
@@ -92,7 +99,7 @@ class MyDrawer extends StatelessWidget {
                     "L O G O U T",
                     style: TextStyle(fontWeight: FontWeight.bold, fontSize: 17),
                   ),
-                  leading: Icon(Icons.logout_outlined, size: 26),
+                  leading: const Icon(LucideIcons.logOut, size: 26),
                   onTap: logout,
                 ),
               ),
